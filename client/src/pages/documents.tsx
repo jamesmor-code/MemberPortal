@@ -145,7 +145,7 @@ export default function Documents() {
                           {document.originalName}
                         </h4>
                         <p className="text-sm text-muted-foreground">
-                          Uploaded on {new Date(document.createdAt).toLocaleDateString()} • {formatFileSize(document.size)}
+                          Uploaded on {document.createdAt ? new Date(document.createdAt).toLocaleDateString() : 'Unknown date'} • {formatFileSize(document.size)}
                         </p>
                       </div>
                     </div>

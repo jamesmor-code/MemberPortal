@@ -106,16 +106,17 @@ export default function Referrals() {
   }
 
   const totalEarnings = referrals?.reduce((sum, ref) => 
-    sum + (ref.status === 'paid' ? parseFloat(ref.earningAmount) : 0), 0
+    sum + (ref.status === 'paid' ? parseFloat(ref.earningAmount || '0') : 0), 0
   ) || 0;
 
   const monthlyEarnings = referrals?.filter(ref => {
+    if (!ref.createdAt) return false;
     const refDate = new Date(ref.createdAt);
     const now = new Date();
     return ref.status === 'paid' && 
            refDate.getMonth() === now.getMonth() && 
            refDate.getFullYear() === now.getFullYear();
-  }).reduce((sum, ref) => sum + parseFloat(ref.earningAmount), 0) || 0;
+  }).reduce((sum, ref) => sum + parseFloat(ref.earningAmount || '0'), 0) || 0;
 
   const getInitials = (email: string) => {
     return email.substring(0, 2).toUpperCase();
@@ -255,7 +256,7 @@ export default function Referrals() {
                           {referral.referredEmail || 'Email not available'}
                         </h4>
                         <p className="text-sm text-muted-foreground">
-                          Referred on {new Date(referral.createdAt).toLocaleDateString()}
+                          Referred on {referral.createdAt ? new Date(referral.createdAt).toLocaleDateString() : 'Unknown date'}
                         </p>
                       </div>
                     </div>

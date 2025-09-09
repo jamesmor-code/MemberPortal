@@ -46,12 +46,13 @@ export default function Home() {
     );
   }
 
-  const totalEarnings = referrals?.reduce((sum, ref) => sum + (ref.status === 'paid' ? parseFloat(ref.earningAmount) : 0), 0) || 0;
+  const totalEarnings = referrals?.reduce((sum, ref) => sum + (ref.status === 'paid' ? parseFloat(ref.earningAmount || '0') : 0), 0) || 0;
   const monthlyEarnings = referrals?.filter(ref => {
+    if (!ref.createdAt) return false;
     const refDate = new Date(ref.createdAt);
     const now = new Date();
     return ref.status === 'paid' && refDate.getMonth() === now.getMonth() && refDate.getFullYear() === now.getFullYear();
-  }).reduce((sum, ref) => sum + parseFloat(ref.earningAmount), 0) || 0;
+  }).reduce((sum, ref) => sum + parseFloat(ref.earningAmount || '0'), 0) || 0;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -146,8 +147,8 @@ export default function Home() {
                         {referral.status === 'completed' ? 'New referral signed up' : 'Referral pending'}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {new Date(referral.createdAt).toLocaleDateString()} • 
-                        {referral.status === 'paid' ? `+$${referral.earningAmount} earned` : 'Processing'}
+                        {referral.createdAt ? new Date(referral.createdAt).toLocaleDateString() : 'Unknown date'} • 
+                        {referral.status === 'paid' ? `+$${referral.earningAmount || '0'} earned` : 'Processing'}
                       </p>
                     </div>
                   </div>
@@ -160,7 +161,7 @@ export default function Home() {
                     <div className="flex-1">
                       <p className="text-sm font-medium text-foreground">Document uploaded</p>
                       <p className="text-xs text-muted-foreground">
-                        {new Date(doc.createdAt).toLocaleDateString()} • {doc.originalName}
+                        {doc.createdAt ? new Date(doc.createdAt).toLocaleDateString() : 'Unknown date'} • {doc.originalName}
                       </p>
                     </div>
                   </div>
