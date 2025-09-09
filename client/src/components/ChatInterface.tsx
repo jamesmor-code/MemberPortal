@@ -112,9 +112,10 @@ export default function ChatInterface({ userId }: ChatInterfaceProps) {
     }
   };
 
-  const formatTime = (dateString: string | null) => {
-    if (!dateString) return 'Unknown time';
-    return new Date(dateString).toLocaleTimeString('en-US', {
+  const formatTime = (dateInput: string | Date | null) => {
+    if (!dateInput) return 'Unknown time';
+    const date = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
+    return date.toLocaleTimeString('en-US', {
       hour: '2-digit',
       minute: '2-digit',
     });
