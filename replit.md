@@ -1,0 +1,78 @@
+# MemberPortal
+
+## Overview
+
+MemberPortal is a full-stack member management application built with React, Express, and PostgreSQL. The application provides a comprehensive platform for members to manage their personal information, upload documents, interact with support via real-time chat, view digital membership cards, and participate in a referral program with earnings tracking.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript using Vite as the build tool
+- **UI Library**: Radix UI components with shadcn/ui styling system
+- **Styling**: Tailwind CSS with CSS variables for theming
+- **State Management**: TanStack Query (React Query) for server state management
+- **Routing**: Wouter for client-side routing
+- **Form Handling**: React Hook Form with Zod validation
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js framework
+- **Language**: TypeScript with ES modules
+- **Authentication**: Replit OpenID Connect (OIDC) integration with Passport.js
+- **Session Management**: Express sessions with PostgreSQL storage using connect-pg-simple
+- **Real-time Communication**: WebSocket implementation for chat functionality
+- **File Handling**: Multer for file uploads with local storage
+
+### Database Design
+- **Database**: PostgreSQL with Drizzle ORM
+- **Connection**: Neon serverless PostgreSQL with connection pooling
+- **Schema**: Well-structured relational design with the following core entities:
+  - **Users**: Profile information, membership details, and referral codes
+  - **Documents**: File uploads with metadata and user association
+  - **Digital Cards**: Membership and discount cards with JSON metadata
+  - **Referrals**: Tracking system for referral earnings and status
+  - **Chat Messages**: Real-time support chat history
+  - **Sessions**: Secure session storage for authentication
+
+### Authentication & Authorization
+- **Provider**: Replit OIDC for seamless authentication
+- **Session Storage**: PostgreSQL-backed sessions with configurable TTL
+- **Security**: HTTP-only cookies with secure flags and CSRF protection
+- **Authorization**: Route-level authentication middleware with automatic redirects
+
+### API Architecture
+- **Pattern**: RESTful API design with structured error handling
+- **File Uploads**: Multipart form data handling with file type validation
+- **Real-time Features**: WebSocket integration for live chat updates
+- **Error Handling**: Centralized error middleware with proper HTTP status codes
+
+### Component Architecture
+- **Design System**: Atomic design principles with reusable UI components
+- **Layout**: Responsive navigation with mobile-first approach
+- **Forms**: Consistent form handling with validation and error states
+- **File Management**: Drag-and-drop file upload with progress tracking
+- **Digital Cards**: Canvas-based card generation for downloads
+
+## External Dependencies
+
+### Core Dependencies
+- **Database**: Neon PostgreSQL serverless database
+- **Authentication**: Replit OIDC service for user authentication
+- **UI Components**: Radix UI primitives for accessible component foundation
+- **Styling**: Tailwind CSS for utility-first styling approach
+
+### Development Tools
+- **Build System**: Vite for fast development and optimized production builds
+- **Type Safety**: TypeScript with strict configuration
+- **Code Quality**: ESLint integration through Vite
+- **Development Environment**: Replit-specific plugins for enhanced development experience
+
+### Runtime Dependencies
+- **ORM**: Drizzle for type-safe database operations
+- **Validation**: Zod for runtime type validation and schema definition
+- **WebSockets**: Native WebSocket implementation for real-time features
+- **File Processing**: Multer for handling multipart file uploads
+- **Session Management**: Express-session with PostgreSQL store
