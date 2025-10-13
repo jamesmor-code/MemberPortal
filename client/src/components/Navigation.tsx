@@ -88,9 +88,10 @@ export default function Navigation({ children }: NavigationProps) {
         </div>
       </nav>
 
-      {/* Sidebar Navigation and Main Content */}
+      {/* Sidebar Navigation (Desktop) and Main Content */}
       <div className="flex">
-        <aside className="w-64 bg-card border-r border-border min-h-[calc(100vh-64px)]">
+        {/* Desktop Sidebar - Hidden on Mobile */}
+        <aside className="hidden md:block w-64 bg-card border-r border-border min-h-[calc(100vh-64px)]">
           <div className="p-6">
             <nav className="space-y-2">
               {navItems.map((item) => {
@@ -115,10 +116,39 @@ export default function Navigation({ children }: NavigationProps) {
             </nav>
           </div>
         </aside>
-        <main className="flex-1">
+
+        {/* Main Content Area */}
+        <main className="flex-1 pb-20 md:pb-0">
           {children}
         </main>
       </div>
+
+      {/* Bottom Navigation (Mobile Only) */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border shadow-lg z-50">
+        <div className="flex justify-around items-center h-16 px-2">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.href);
+            return (
+              <Link key={item.href} href={item.href}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className={`flex flex-col items-center justify-center h-14 min-w-[60px] ${
+                    active
+                      ? 'text-primary'
+                      : 'text-muted-foreground'
+                  }`}
+                  data-testid={`nav-link-mobile-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  <Icon className={`h-5 w-5 mb-1 ${active ? 'fill-primary/20' : ''}`} />
+                  <span className="text-[10px] font-medium leading-none">{item.label.split(' ')[0]}</span>
+                </Button>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }
