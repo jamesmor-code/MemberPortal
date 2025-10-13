@@ -76,12 +76,12 @@ export default function Support() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Button
             variant="outline"
-            className="p-6 h-auto flex-col space-y-2 text-left"
+            className="p-6 h-auto flex flex-col items-start space-y-3 text-left"
             onClick={() => handleQuickAction('faq')}
             data-testid="button-faq"
           >
             <HelpCircle className="text-primary h-6 w-6" />
-            <div>
+            <div className="space-y-1">
               <h4 className="font-medium text-foreground">Frequently Asked Questions</h4>
               <p className="text-sm text-muted-foreground">Browse common questions and answers</p>
             </div>
@@ -89,12 +89,12 @@ export default function Support() {
 
           <Button
             variant="outline"
-            className="p-6 h-auto flex-col space-y-2 text-left"
+            className="p-6 h-auto flex flex-col items-start space-y-3 text-left"
             onClick={() => handleQuickAction('call')}
             data-testid="button-schedule-call"
           >
             <Phone className="text-primary h-6 w-6" />
-            <div>
+            <div className="space-y-1">
               <h4 className="font-medium text-foreground">Schedule a Call</h4>
               <p className="text-sm text-muted-foreground">Book a phone consultation</p>
             </div>
@@ -102,12 +102,12 @@ export default function Support() {
 
           <Button
             variant="outline"
-            className="p-6 h-auto flex-col space-y-2 text-left"
+            className="p-6 h-auto flex flex-col items-start space-y-3 text-left"
             onClick={() => handleQuickAction('email')}
             data-testid="button-email-support"
           >
             <Mail className="text-primary h-6 w-6" />
-            <div>
+            <div className="space-y-1">
               <h4 className="font-medium text-foreground">Email Support</h4>
               <p className="text-sm text-muted-foreground">Send us a detailed message</p>
             </div>
