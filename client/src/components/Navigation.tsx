@@ -14,7 +14,11 @@ import {
   MessageCircle 
 } from "lucide-react";
 
-export default function Navigation() {
+interface NavigationProps {
+  children: React.ReactNode;
+}
+
+export default function Navigation({ children }: NavigationProps) {
   const { user } = useAuth();
   const [location] = useLocation();
 
@@ -34,7 +38,7 @@ export default function Navigation() {
   };
 
   return (
-    <>
+    <div className="min-h-screen bg-gray-50">
       {/* Top Navigation */}
       <nav className="bg-card border-b border-border shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -84,9 +88,9 @@ export default function Navigation() {
         </div>
       </nav>
 
-      {/* Sidebar Navigation */}
+      {/* Sidebar Navigation and Main Content */}
       <div className="flex">
-        <aside className="w-64 bg-card border-r border-border min-h-screen">
+        <aside className="w-64 bg-card border-r border-border min-h-[calc(100vh-64px)]">
           <div className="p-6">
             <nav className="space-y-2">
               {navItems.map((item) => {
@@ -111,8 +115,10 @@ export default function Navigation() {
             </nav>
           </div>
         </aside>
-        <div className="flex-1" />
+        <main className="flex-1">
+          {children}
+        </main>
       </div>
-    </>
+    </div>
   );
 }

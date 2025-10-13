@@ -104,10 +104,8 @@ export default function Profile() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navigation />
-      
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <Navigation>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-foreground mb-2">Personal Information</h1>
           <p className="text-muted-foreground">Manage your personal details and preferences.</p>
@@ -234,7 +232,7 @@ export default function Profile() {
             </form>
           </CardContent>
         </Card>
-      </main>
-    </div>
+      </div>
+    </Navigation>
   );
 }

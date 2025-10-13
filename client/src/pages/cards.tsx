@@ -44,10 +44,8 @@ export default function Cards() {
   const drugCard = digitalCards?.find(card => card.cardType === 'drug_discount');
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navigation />
-      
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <Navigation>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-foreground mb-2">Digital Cards</h1>
           <p className="text-muted-foreground">Access your digital membership and discount cards.</p>
@@ -147,7 +145,7 @@ export default function Cards() {
             </div>
           </CardContent>
         </Card>
-      </main>
-    </div>
+      </div>
+    </Navigation>
   );
 }

@@ -55,10 +55,8 @@ export default function Home() {
   }).reduce((sum, ref) => sum + parseFloat(ref.earningAmount || '0'), 0) || 0;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navigation />
-      
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <Navigation>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-foreground mb-2">
             Welcome back, {user.firstName || 'Member'}!
@@ -223,7 +221,7 @@ export default function Home() {
             </CardContent>
           </Card>
         </div>
-      </main>
-    </div>
+      </div>
+    </Navigation>
   );
 }
