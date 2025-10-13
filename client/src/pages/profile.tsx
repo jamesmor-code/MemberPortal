@@ -124,6 +124,28 @@ export default function Profile() {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
+  const formatDateOfBirth = (dateStr: string) => {
+    if (!dateStr) return 'Not provided';
+    
+    // Parse dd/mm/yyyy format
+    const parts = dateStr.split('/');
+    if (parts.length !== 3) return dateStr;
+    
+    const day = parts[0];
+    const monthNum = parseInt(parts[1]);
+    const year = parts[2];
+    
+    const monthNames = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    
+    const monthName = monthNames[monthNum - 1];
+    if (!monthName) return dateStr;
+    
+    return `${monthName} ${day}, ${year}`;
+  };
+
   if (isLoading || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -187,7 +209,7 @@ export default function Profile() {
                       Date of Birth
                     </Label>
                     <p className="mt-2 text-base text-foreground" data-testid="text-date-of-birth">
-                      {formData.dateOfBirth || 'Not provided'}
+                      {formatDateOfBirth(formData.dateOfBirth)}
                     </p>
                   </div>
                 </div>
