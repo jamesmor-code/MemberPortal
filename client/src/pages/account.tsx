@@ -21,6 +21,7 @@ export default function Account() {
     membershipBilling: '',
     shareRequestAmount: '',
     maxContribution: '',
+    contributionRequest: '',
     invoice: '',
   });
 
@@ -46,6 +47,7 @@ export default function Account() {
         membershipBilling: user.membershipBilling || '',
         shareRequestAmount: user.shareRequestAmount || '',
         maxContribution: user.maxContribution || '',
+        contributionRequest: user.contributionRequest || '',
         invoice: user.invoice || '',
       });
     }
@@ -95,6 +97,7 @@ export default function Account() {
         membershipBilling: user.membershipBilling || '',
         shareRequestAmount: user.shareRequestAmount || '',
         maxContribution: user.maxContribution || '',
+        contributionRequest: user.contributionRequest || '',
         invoice: user.invoice || '',
       });
     }
@@ -148,12 +151,23 @@ export default function Account() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <Label className="text-sm font-medium text-muted-foreground">
-                      Max Contribution
+                      Max Monthly Contribution
                     </Label>
                     <p className="mt-2 text-base text-foreground" data-testid="text-max-contribution">
                       {formData.maxContribution ? `$${formData.maxContribution}` : 'Not provided'}
                     </p>
                   </div>
+                  <div>
+                    <Label className="text-sm font-medium text-muted-foreground">
+                      Contribution Request
+                    </Label>
+                    <p className="mt-2 text-base text-foreground" data-testid="text-contribution-request">
+                      {formData.contributionRequest ? `$${formData.contributionRequest}` : 'Not provided'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <Label className="text-sm font-medium text-muted-foreground">
                       Invoice
@@ -213,7 +227,7 @@ export default function Account() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <Label htmlFor="maxContribution" className="text-sm font-medium text-foreground">
-                      Max Contribution
+                      Max Monthly Contribution
                     </Label>
                     <Input
                       id="maxContribution"
@@ -226,6 +240,24 @@ export default function Account() {
                       data-testid="input-max-contribution"
                     />
                   </div>
+                  <div>
+                    <Label htmlFor="contributionRequest" className="text-sm font-medium text-foreground">
+                      Contribution Request
+                    </Label>
+                    <Input
+                      id="contributionRequest"
+                      type="number"
+                      step="0.01"
+                      value={formData.contributionRequest}
+                      onChange={(e) => handleInputChange('contributionRequest', e.target.value)}
+                      className="mt-2"
+                      placeholder="0.00"
+                      data-testid="input-contribution-request"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <Label htmlFor="invoice" className="text-sm font-medium text-foreground">
                       Invoice

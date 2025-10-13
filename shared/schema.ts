@@ -44,6 +44,7 @@ export const users = pgTable("users", {
   membershipBilling: varchar("membership_billing"),
   shareRequestAmount: decimal("share_request_amount", { precision: 10, scale: 2 }),
   maxContribution: decimal("max_contribution", { precision: 10, scale: 2 }),
+  contributionRequest: decimal("contribution_request", { precision: 10, scale: 2 }),
   invoice: varchar("invoice"),
   referralCode: varchar("referral_code").unique(),
   totalEarnings: decimal("total_earnings", { precision: 10, scale: 2 }).default("0.00"),
