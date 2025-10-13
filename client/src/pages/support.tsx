@@ -82,8 +82,8 @@ export default function Support() {
           >
             <HelpCircle className="text-primary h-6 w-6" />
             <div className="space-y-1">
-              <h4 className="font-medium text-foreground">Frequently Asked Questions</h4>
-              <p className="text-sm text-muted-foreground">Browse common questions and answers</p>
+              <h4 className="font-medium text-foreground text-sm">Frequently Asked Questions</h4>
+              <p className="text-xs text-muted-foreground">Browse common questions and answers</p>
             </div>
           </Button>
 
@@ -95,8 +95,8 @@ export default function Support() {
           >
             <Phone className="text-primary h-6 w-6" />
             <div className="space-y-1">
-              <h4 className="font-medium text-foreground">Schedule a Call</h4>
-              <p className="text-sm text-muted-foreground">Book a phone consultation</p>
+              <h4 className="font-medium text-foreground text-sm">Schedule a Call</h4>
+              <p className="text-xs text-muted-foreground">Book a phone consultation</p>
             </div>
           </Button>
 
@@ -108,8 +108,8 @@ export default function Support() {
           >
             <Mail className="text-primary h-6 w-6" />
             <div className="space-y-1">
-              <h4 className="font-medium text-foreground">Email Support</h4>
-              <p className="text-sm text-muted-foreground">Send us a detailed message</p>
+              <h4 className="font-medium text-foreground text-sm">Email Support</h4>
+              <p className="text-xs text-muted-foreground">Send us a detailed message</p>
             </div>
           </Button>
         </div>
