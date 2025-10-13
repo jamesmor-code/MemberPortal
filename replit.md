@@ -12,6 +12,12 @@ Preferred communication style: Simple, everyday language.
 
 ### October 13, 2025
 - **Layout Fix**: Restructured Navigation component to use children prop pattern, ensuring dashboard content renders next to sidebar instead of below it
+- **Mobile Navigation**: Added responsive bottom navigation bar for mobile devices, sidebar remains on desktop
+- **Profile Edit Mode**: Updated Personal Information page with read-only display mode and edit functionality:
+  - Fields display as read-only text by default
+  - "Edit Information" button enables editing mode
+  - Edit mode shows input fields with Save/Cancel buttons
+  - Cancel discards changes, Save persists updates
 - **Type Safety**: Fixed TypeScript type errors in useAuth hook to properly handle User type from API responses
 - **Demo Data**: Populated database with comprehensive demo data for user 45794776 including:
   - Complete user profile with Premium membership
