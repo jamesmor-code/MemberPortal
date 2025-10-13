@@ -69,6 +69,7 @@ export default function Cards() {
                 subtitle="Premium Member"
                 gradient="from-primary to-blue-700"
                 icon={<Shield className="h-6 w-6 text-blue-200" />}
+                logo="https://placehold.co/100x100/3b82f6/white?text=Logo"
                 cardData={{
                   memberName: `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Member',
                   memberId: membershipCard.cardNumber,

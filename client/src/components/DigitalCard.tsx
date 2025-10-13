@@ -9,6 +9,7 @@ interface DigitalCardProps {
   icon: React.ReactNode;
   cardData: Record<string, string>;
   type: 'membership' | 'drug_discount';
+  logo?: string;
 }
 
 export default function DigitalCard({ 
@@ -17,7 +18,8 @@ export default function DigitalCard({
   gradient, 
   icon, 
   cardData, 
-  type 
+  type,
+  logo 
 }: DigitalCardProps) {
   const { toast } = useToast();
 
@@ -126,11 +128,21 @@ export default function DigitalCard({
   return (
     <div className={`bg-gradient-to-br ${gradient} p-8 rounded-xl shadow-lg text-white`}>
       <div className="flex justify-between items-start mb-6">
-        <div>
-          <h3 className="text-lg font-semibold mb-1" data-testid={`text-card-title-${type}`}>
-            {title}
-          </h3>
-          <p className="text-white/80 text-sm">{subtitle}</p>
+        <div className="flex items-start gap-4">
+          {logo && (
+            <img 
+              src={logo} 
+              alt="Company Logo" 
+              className="h-12 w-12 object-contain bg-white/10 rounded-lg p-2"
+              data-testid={`img-${type}-logo`}
+            />
+          )}
+          <div>
+            <h3 className="text-lg font-semibold mb-1" data-testid={`text-card-title-${type}`}>
+              {title}
+            </h3>
+            <p className="text-white/80 text-sm">{subtitle}</p>
+          </div>
         </div>
         {icon}
       </div>
