@@ -8,6 +8,18 @@ MemberPortal is a full-stack member management application built with React, Exp
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes
+
+### October 13, 2025
+- **Layout Fix**: Restructured Navigation component to use children prop pattern, ensuring dashboard content renders next to sidebar instead of below it
+- **Type Safety**: Fixed TypeScript type errors in useAuth hook to properly handle User type from API responses
+- **Demo Data**: Populated database with comprehensive demo data for user 45794776 including:
+  - Complete user profile with Premium membership
+  - Sample documents (2 files)
+  - Referral tracking (5 referrals with various statuses)
+  - Chat message history (4 messages)
+  - Total earnings of $100
+
 ## System Architecture
 
 ### Frontend Architecture
