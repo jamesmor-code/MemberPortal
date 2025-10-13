@@ -8,6 +8,7 @@ import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
 import Profile from "@/pages/profile";
+import Account from "@/pages/account";
 import Documents from "@/pages/documents";
 import Cards from "@/pages/cards";
 import Referrals from "@/pages/referrals";
@@ -24,6 +25,7 @@ function Router() {
         <>
           <Route path="/" component={Home} />
           <Route path="/profile" component={Profile} />
+          <Route path="/account" component={Account} />
           <Route path="/documents" component={Documents} />
           <Route path="/cards" component={Cards} />
           <Route path="/referrals" component={Referrals} />

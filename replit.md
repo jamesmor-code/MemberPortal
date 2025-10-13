@@ -28,6 +28,12 @@ Preferred communication style: Simple, everyday language.
 - **Birthday Format**: 
   - View mode displays as "Month Day, Year" (e.g., "March 22, 1990")
   - Edit mode uses DD/MM/YYYY text input format for data entry
+- **Account Section**: Added new Account tab with billing and contribution settings:
+  - Membership Billing (billing cycle)
+  - Share Request Amount (decimal amounts)
+  - Max Contribution (maximum limit)
+  - Invoice (invoice number/reference)
+  - Edit mode with save/cancel functionality
 - **Type Safety**: Fixed TypeScript type errors in useAuth hook to properly handle User type from API responses
 - **Demo Data**: Populated database with comprehensive demo data for user 45794776 including:
   - Complete user profile with Premium membership

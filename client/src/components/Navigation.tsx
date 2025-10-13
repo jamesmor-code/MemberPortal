@@ -11,7 +11,8 @@ import {
   FileText, 
   CreditCard, 
   Users, 
-  MessageCircle 
+  MessageCircle,
+  Settings
 } from "lucide-react";
 
 interface NavigationProps {
@@ -25,6 +26,7 @@ export default function Navigation({ children }: NavigationProps) {
   const navItems = [
     { href: "/", icon: LayoutDashboard, label: "Dashboard" },
     { href: "/profile", icon: User, label: "Personal Info" },
+    { href: "/account", icon: Settings, label: "Account" },
     { href: "/documents", icon: FileText, label: "Documents" },
     { href: "/cards", icon: CreditCard, label: "Digital Cards" },
     { href: "/referrals", icon: Users, label: "Referrals" },
