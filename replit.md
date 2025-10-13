@@ -25,6 +25,7 @@ Preferred communication style: Simple, everyday language.
   - ZIP Code
   - Country
   - Database schema updated with new columns (old address column removed)
+- **Birthday Format**: Changed date of birth format from date picker to DD/MM/YYYY text format
 - **Type Safety**: Fixed TypeScript type errors in useAuth hook to properly handle User type from API responses
 - **Demo Data**: Populated database with comprehensive demo data for user 45794776 including:
   - Complete user profile with Premium membership

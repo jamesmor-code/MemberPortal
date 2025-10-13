@@ -307,10 +307,11 @@ export default function Profile() {
                     </Label>
                     <Input
                       id="dateOfBirth"
-                      type="date"
+                      type="text"
                       value={formData.dateOfBirth}
                       onChange={(e) => handleInputChange('dateOfBirth', e.target.value)}
                       className="mt-2"
+                      placeholder="DD/MM/YYYY"
                       data-testid="input-date-of-birth"
                     />
                   </div>
