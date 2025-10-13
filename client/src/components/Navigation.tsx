@@ -54,7 +54,7 @@ export default function Navigation({ children }: NavigationProps) {
             <div className="flex items-center space-x-4">
               <Button variant="ghost" size="sm" className="relative">
                 <Bell className="h-5 w-5" />
-                <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center text-xs bg-primary">
+                <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center text-xs" style={{ backgroundColor: '#FF9103' }}>
                   3
                 </Badge>
               </Button>
