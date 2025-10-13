@@ -24,7 +24,11 @@ export default function Profile() {
     email: '',
     phone: '',
     dateOfBirth: '',
-    address: '',
+    streetAddress: '',
+    city: '',
+    state: '',
+    zipCode: '',
+    country: '',
   });
 
   // Redirect to login if not authenticated
@@ -51,7 +55,11 @@ export default function Profile() {
         email: user.email || '',
         phone: user.phone || '',
         dateOfBirth: user.dateOfBirth || '',
-        address: user.address || '',
+        streetAddress: user.streetAddress || '',
+        city: user.city || '',
+        state: user.state || '',
+        zipCode: user.zipCode || '',
+        country: user.country || '',
       });
     }
   }, [user]);
@@ -102,7 +110,11 @@ export default function Profile() {
         email: user.email || '',
         phone: user.phone || '',
         dateOfBirth: user.dateOfBirth || '',
-        address: user.address || '',
+        streetAddress: user.streetAddress || '',
+        city: user.city || '',
+        state: user.state || '',
+        zipCode: user.zipCode || '',
+        country: user.country || '',
       });
     }
     setIsEditing(false);
@@ -181,12 +193,41 @@ export default function Profile() {
                 </div>
 
                 <div>
-                  <Label className="text-sm font-medium text-muted-foreground">
+                  <Label className="text-sm font-medium text-muted-foreground mb-3 block">
                     Address
                   </Label>
-                  <p className="mt-2 text-base text-foreground whitespace-pre-wrap" data-testid="text-address">
-                    {formData.address || 'Not provided'}
-                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-xs text-muted-foreground">Street Address</Label>
+                      <p className="mt-1 text-base text-foreground" data-testid="text-street-address">
+                        {formData.streetAddress || 'Not provided'}
+                      </p>
+                    </div>
+                    <div>
+                      <Label className="text-xs text-muted-foreground">City</Label>
+                      <p className="mt-1 text-base text-foreground" data-testid="text-city">
+                        {formData.city || 'Not provided'}
+                      </p>
+                    </div>
+                    <div>
+                      <Label className="text-xs text-muted-foreground">State</Label>
+                      <p className="mt-1 text-base text-foreground" data-testid="text-state">
+                        {formData.state || 'Not provided'}
+                      </p>
+                    </div>
+                    <div>
+                      <Label className="text-xs text-muted-foreground">ZIP Code</Label>
+                      <p className="mt-1 text-base text-foreground" data-testid="text-zip-code">
+                        {formData.zipCode || 'Not provided'}
+                      </p>
+                    </div>
+                    <div>
+                      <Label className="text-xs text-muted-foreground">Country</Label>
+                      <p className="mt-1 text-base text-foreground" data-testid="text-country">
+                        {formData.country || 'Not provided'}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="flex justify-end pt-4">
@@ -276,17 +317,85 @@ export default function Profile() {
                 </div>
 
                 <div>
-                  <Label htmlFor="address" className="text-sm font-medium text-foreground">
+                  <Label className="text-sm font-medium text-foreground mb-3 block">
                     Address
                   </Label>
-                  <Textarea
-                    id="address"
-                    value={formData.address}
-                    onChange={(e) => handleInputChange('address', e.target.value)}
-                    className="mt-2"
-                    rows={3}
-                    data-testid="textarea-address"
-                  />
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="streetAddress" className="text-sm font-medium text-foreground">
+                        Street Address
+                      </Label>
+                      <Input
+                        id="streetAddress"
+                        type="text"
+                        value={formData.streetAddress}
+                        onChange={(e) => handleInputChange('streetAddress', e.target.value)}
+                        className="mt-2"
+                        placeholder="123 Main Street"
+                        data-testid="input-street-address"
+                      />
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="city" className="text-sm font-medium text-foreground">
+                          City
+                        </Label>
+                        <Input
+                          id="city"
+                          type="text"
+                          value={formData.city}
+                          onChange={(e) => handleInputChange('city', e.target.value)}
+                          className="mt-2"
+                          placeholder="San Francisco"
+                          data-testid="input-city"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="state" className="text-sm font-medium text-foreground">
+                          State
+                        </Label>
+                        <Input
+                          id="state"
+                          type="text"
+                          value={formData.state}
+                          onChange={(e) => handleInputChange('state', e.target.value)}
+                          className="mt-2"
+                          placeholder="CA"
+                          data-testid="input-state"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="zipCode" className="text-sm font-medium text-foreground">
+                          ZIP Code
+                        </Label>
+                        <Input
+                          id="zipCode"
+                          type="text"
+                          value={formData.zipCode}
+                          onChange={(e) => handleInputChange('zipCode', e.target.value)}
+                          className="mt-2"
+                          placeholder="94102"
+                          data-testid="input-zip-code"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="country" className="text-sm font-medium text-foreground">
+                          Country
+                        </Label>
+                        <Input
+                          id="country"
+                          type="text"
+                          value={formData.country}
+                          onChange={(e) => handleInputChange('country', e.target.value)}
+                          className="mt-2"
+                          placeholder="United States"
+                          data-testid="input-country"
+                        />
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="flex justify-end space-x-4">

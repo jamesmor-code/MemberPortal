@@ -18,6 +18,13 @@ Preferred communication style: Simple, everyday language.
   - "Edit Information" button enables editing mode
   - Edit mode shows input fields with Save/Cancel buttons
   - Cancel discards changes, Save persists updates
+- **Separate Address Fields**: Split single address field into organized components:
+  - Street Address
+  - City
+  - State
+  - ZIP Code
+  - Country
+  - Database schema updated with new columns (old address column removed)
 - **Type Safety**: Fixed TypeScript type errors in useAuth hook to properly handle User type from API responses
 - **Demo Data**: Populated database with comprehensive demo data for user 45794776 including:
   - Complete user profile with Premium membership
