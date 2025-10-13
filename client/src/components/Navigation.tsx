@@ -70,8 +70,8 @@ export default function Navigation({ children }: NavigationProps) {
                     {user?.membershipLevel || 'Basic'} Member
                   </div>
                 </div>
-                <div className="h-8 w-8 bg-primary rounded-full flex items-center justify-center">
-                  <span className="text-primary-foreground text-sm font-medium">
+                <div className="h-8 w-8 rounded-full flex items-center justify-center" style={{ backgroundColor: '#FF9103' }}>
+                  <span className="text-white text-sm font-medium">
                     {user?.firstName?.charAt(0) || user?.email?.charAt(0) || 'M'}
                     {user?.lastName?.charAt(0) || ''}
                   </span>
