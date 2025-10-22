@@ -11,7 +11,7 @@ export default function Landing() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
               <Shield className="h-8 w-8 text-primary mr-3" />
-              <span className="text-xl font-bold text-foreground">MemberPortal</span>
+              <span className="text-xl font-bold text-[#0a0401]">FitLife Health Share</span>
             </div>
             <Button 
               onClick={() => window.location.href = '/api/login'}
