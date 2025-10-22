@@ -157,9 +157,7 @@ export default function Landing() {
               <Shield className="h-6 w-6 text-primary mr-2" />
               <span className="font-semibold text-foreground text-[14px]">FitLife Health Share Member Portal</span>
             </div>
-            <p className="text-muted-foreground">
-              © 2024 MemberPortal. All rights reserved.
-            </p>
+            <p className="text-muted-foreground text-[14px]">© 2025 FitLife Health Share. All rights reserved.</p>
           </div>
         </div>
       </footer>
