@@ -18,9 +18,17 @@ Preferred communication style: Simple, everyday language.
   - Stripe Customer Management: Automatic customer creation and linking with member accounts
   - API endpoints: `/api/stripe/payment-history`, `/api/stripe/invoices`, `/api/stripe/payment-methods`, `/api/stripe/setup-intent`, `/api/stripe/payment-intent`
   - New Payments page with tabbed interface for different payment sections
-- **Family Members Management**: Complete family member tracking system
+- **Family Members Management**: Complete family member tracking system with membership-based conditional logic
   - Add family members with relationship (spouse, child, dependent), name, DOB, gender, contact info
-  - Edit and delete family members
+  - Membership-based limits enforced in both UI and backend:
+    - Single: $49.99/mo + $140 Crowd Share - No family members allowed
+    - Couple: $49.99/member/mo + $280 Crowd Share - 1 spouse only
+    - Family: $49.99/member/mo + $420 Crowd Share - Unlimited spouse + children
+    - 55+: $49.99/member/mo + $280/member over 55 - Unlimited spouse + children
+  - **Centralized membership limits**: `shared/membershipLimits.ts` module ensures consistency between frontend and backend
+  - Frontend: Conditional relationship dropdown, disabled Add button when limit reached, membership info alert, auto-refetches user data on page load
+  - Backend: Server-side validation in both POST and PUT endpoints prevents exceeding limits, duplicate spouses, and editing around restrictions
+  - Edit and delete family members with ownership verification
   - Full CRUD API endpoints: GET/POST/PUT/DELETE `/api/family-members`
   - Storage interface methods for family member operations
   - New Family page with grid layout and dialog-based forms

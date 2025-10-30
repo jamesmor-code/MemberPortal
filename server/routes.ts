@@ -8,6 +8,7 @@ import Stripe from "stripe";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertDocumentSchema, insertChatMessageSchema, insertFamilyMemberSchema, insertCompanyPaymentSchema } from "@shared/schema";
+import { getMembershipLimits } from "@shared/membershipLimits";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -230,6 +231,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/family-members', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      
+      // Get user's membership level
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      // Get existing family members
+      const existingMembers = await storage.getUserFamilyMembers(userId);
+      const membershipLimits = getMembershipLimits(user.membershipLevel || 'Single');
+
+      // Check if user can add more members
+      if (existingMembers.length >= membershipLimits.maxMembers) {
+        return res.status(400).json({ 
+          message: `Your ${user.membershipLevel} membership does not allow adding more family members` 
+        });
+      }
+
+      // Check if relationship is allowed
+      if (!membershipLimits.allowedRelationships.includes(req.body.relationship)) {
+        return res.status(400).json({ 
+          message: `Your ${user.membershipLevel} membership does not allow adding ${req.body.relationship} relationship` 
+        });
+      }
+
+      // For Couple membership, ensure only one spouse
+      if (req.body.relationship === 'spouse') {
+        const hasSpouse = existingMembers.some((m: any) => m.relationship === 'spouse');
+        if (hasSpouse && membershipLimits.maxMembers === 1) {
+          return res.status(400).json({ 
+            message: "Couple membership allows only one spouse" 
+          });
+        }
+      }
+
       const validatedData = insertFamilyMemberSchema.parse({ ...req.body, userId });
       const member = await storage.createFamilyMember(validatedData);
       res.json(member);
@@ -250,6 +286,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const existingMember = await storage.getFamilyMember(req.params.id);
       if (!existingMember || existingMember.userId !== userId) {
         return res.status(404).json({ message: "Family member not found" });
+      }
+
+      // If relationship is being changed, validate membership limits
+      if (req.body.relationship && req.body.relationship !== existingMember.relationship) {
+        const user = await storage.getUser(userId);
+        if (!user) {
+          return res.status(404).json({ message: "User not found" });
+        }
+
+        const membershipLimits = getMembershipLimits(user.membershipLevel || 'Single');
+
+        // Check if new relationship is allowed
+        if (!membershipLimits.allowedRelationships.includes(req.body.relationship)) {
+          return res.status(400).json({ 
+            message: `Your ${user.membershipLevel} membership does not allow ${req.body.relationship} relationship` 
+          });
+        }
+
+        // If changing to spouse, check if spouse already exists
+        if (req.body.relationship === 'spouse') {
+          const allMembers = await storage.getUserFamilyMembers(userId);
+          const hasOtherSpouse = allMembers.some((m: any) => 
+            m.id !== req.params.id && m.relationship === 'spouse'
+          );
+          if (hasOtherSpouse && membershipLimits.maxMembers === 1) {
+            return res.status(400).json({ 
+              message: "Couple membership allows only one spouse" 
+            });
+          }
+        }
       }
 
       // Validate update payload - explicitly omit userId to prevent ownership transfer

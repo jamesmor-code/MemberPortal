@@ -1,8 +1,8 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Plus, Edit2, Trash2, User } from "lucide-react";
-import { useState } from "react";
+import { Plus, Edit2, Trash2, User, AlertCircle } from "lucide-react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,9 @@ import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { format } from "date-fns";
+import { useAuth } from "@/hooks/useAuth";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { getMembershipLimits } from "@shared/membershipLimits";
 
 const formSchema = insertFamilyMemberSchema.omit({ userId: true }).extend({
   firstName: z.string().min(1, "First name is required"),
@@ -27,10 +30,20 @@ export default function FamilyPage() {
   const [showDialog, setShowDialog] = useState(false);
   const [editingMember, setEditingMember] = useState<any>(null);
   const { toast } = useToast();
+  const { user } = useAuth();
 
   const { data: familyMembers = [], isLoading } = useQuery<any[]>({
     queryKey: ['/api/family-members'],
   });
+
+  // Refetch user data when component mounts to ensure we have latest membership level
+  useEffect(() => {
+    queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
+  }, []);
+
+  const membershipLimits = getMembershipLimits(user?.membershipLevel || 'single');
+  const canAddMembers = familyMembers.length < membershipLimits.maxMembers;
+  const hasSpouse = familyMembers.some((m: any) => m.relationship === 'spouse');
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -175,13 +188,32 @@ export default function FamilyPage() {
         </div>
         <Button 
           onClick={handleAddNew}
-          className="bg-[#FF6B35] hover:bg-[#E55A25] text-white"
+          disabled={!canAddMembers}
+          className="bg-[#FF6B35] hover:bg-[#E55A25] text-white disabled:opacity-50 disabled:cursor-not-allowed"
           data-testid="button-add-member"
         >
           <Plus className="w-4 h-4 mr-2" />
           Add Member
         </Button>
       </div>
+
+      {/* Membership Info Alert */}
+      <Alert className="mb-6 border-[#FF6B35] bg-orange-50 dark:bg-orange-900/10">
+        <AlertCircle className="h-4 w-4 text-[#FF6B35]" />
+        <AlertDescription className="text-gray-700 dark:text-gray-300">
+          <div className="font-semibold mb-1">
+            {user?.membershipLevel || 'Single'} Membership - {membershipLimits.cost}
+          </div>
+          <div className="text-sm">
+            {membershipLimits.description}
+            {membershipLimits.maxMembers > 0 && (
+              <span className="ml-2">
+                ({familyMembers.length} of {membershipLimits.maxMembers === 999 ? 'unlimited' : membershipLimits.maxMembers} members added)
+              </span>
+            )}
+          </div>
+        </AlertDescription>
+      </Alert>
 
       <Card className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
         <CardHeader>
@@ -317,9 +349,15 @@ export default function FamilyPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent className="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600">
-                        <SelectItem value="spouse">Spouse</SelectItem>
-                        <SelectItem value="child">Child</SelectItem>
-                        <SelectItem value="dependent">Dependent</SelectItem>
+                        {membershipLimits.allowedRelationships.includes('spouse') && (!hasSpouse || editingMember?.relationship === 'spouse') && (
+                          <SelectItem value="spouse">Spouse</SelectItem>
+                        )}
+                        {membershipLimits.allowedRelationships.includes('child') && (
+                          <SelectItem value="child">Child</SelectItem>
+                        )}
+                        {membershipLimits.allowedRelationships.includes('dependent') && (
+                          <SelectItem value="dependent">Dependent</SelectItem>
+                        )}
                       </SelectContent>
                     </Select>
                     <FormMessage />
