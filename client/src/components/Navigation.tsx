@@ -12,7 +12,8 @@ import {
   CreditCard, 
   Users, 
   MessageCircle,
-  Settings
+  Settings,
+  DollarSign
 } from "lucide-react";
 
 interface NavigationProps {
@@ -27,6 +28,7 @@ export default function Navigation({ children }: NavigationProps) {
     { href: "/", icon: LayoutDashboard, label: "Dashboard" },
     { href: "/profile", icon: User, label: "Personal Info" },
     { href: "/account", icon: Settings, label: "Account" },
+    { href: "/payments", icon: DollarSign, label: "Payments" },
     { href: "/documents", icon: FileText, label: "Documents" },
     { href: "/cards", icon: CreditCard, label: "Digital Cards" },
     { href: "/referrals", icon: Users, label: "Referrals" },

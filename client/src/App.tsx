@@ -13,6 +13,7 @@ import Documents from "@/pages/documents";
 import Cards from "@/pages/cards";
 import Referrals from "@/pages/referrals";
 import Support from "@/pages/support";
+import Payments from "@/pages/payments";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -30,6 +31,7 @@ function Router() {
           <Route path="/cards" component={Cards} />
           <Route path="/referrals" component={Referrals} />
           <Route path="/support" component={Support} />
+          <Route path="/payments" component={Payments} />
         </>
       )}
       <Route component={NotFound} />
