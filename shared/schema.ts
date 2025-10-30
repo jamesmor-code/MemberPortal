@@ -48,6 +48,7 @@ export const users = pgTable("users", {
   invoice: varchar("invoice"),
   referralCode: varchar("referral_code").unique(),
   totalEarnings: decimal("total_earnings", { precision: 10, scale: 2 }).default("0.00"),
+  stripeCustomerId: varchar("stripe_customer_id"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -60,6 +61,10 @@ export const documents = pgTable("documents", {
   mimeType: varchar("mime_type").notNull(),
   size: integer("size").notNull(),
   uploadPath: varchar("upload_path").notNull(),
+  isEncrypted: boolean("is_encrypted").default(false),
+  encryptionKeyId: varchar("encryption_key_id"),
+  containsSensitiveData: boolean("contains_sensitive_data").default(false),
+  zohoDocumentId: varchar("zoho_document_id"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -94,12 +99,41 @@ export const digitalCards = pgTable("digital_cards", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const familyMembers = pgTable("family_members", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  relationship: varchar("relationship").notNull(), // spouse, child, dependent
+  firstName: varchar("first_name").notNull(),
+  lastName: varchar("last_name").notNull(),
+  dateOfBirth: varchar("date_of_birth"),
+  gender: varchar("gender"),
+  email: varchar("email"),
+  phone: varchar("phone"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const companyPayments = pgTable("company_payments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  paymentMethod: varchar("payment_method").notNull(), // check, ach, wire
+  paymentDate: timestamp("payment_date").notNull(),
+  approvedDate: timestamp("approved_date"),
+  description: text("description"),
+  referenceNumber: varchar("reference_number"),
+  status: varchar("status").default("pending"), // pending, approved, completed
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   documents: many(documents),
   referrals: many(referrals),
   chatMessages: many(chatMessages),
   digitalCards: many(digitalCards),
+  familyMembers: many(familyMembers),
+  companyPayments: many(companyPayments),
 }));
 
 export const documentsRelations = relations(documents, ({ one }) => ({
@@ -134,6 +168,20 @@ export const digitalCardsRelations = relations(digitalCards, ({ one }) => ({
   }),
 }));
 
+export const familyMembersRelations = relations(familyMembers, ({ one }) => ({
+  user: one(users, {
+    fields: [familyMembers.userId],
+    references: [users.id],
+  }),
+}));
+
+export const companyPaymentsRelations = relations(companyPayments, ({ one }) => ({
+  user: one(users, {
+    fields: [companyPayments.userId],
+    references: [users.id],
+  }),
+}));
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
@@ -161,6 +209,17 @@ export const insertDigitalCardSchema = createInsertSchema(digitalCards).omit({
   createdAt: true,
 });
 
+export const insertFamilyMemberSchema = createInsertSchema(familyMembers).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertCompanyPaymentSchema = createInsertSchema(companyPayments).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -172,3 +231,7 @@ export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
 export type ChatMessage = typeof chatMessages.$inferSelect;
 export type InsertDigitalCard = z.infer<typeof insertDigitalCardSchema>;
 export type DigitalCard = typeof digitalCards.$inferSelect;
+export type InsertFamilyMember = z.infer<typeof insertFamilyMemberSchema>;
+export type FamilyMember = typeof familyMembers.$inferSelect;
+export type InsertCompanyPayment = z.infer<typeof insertCompanyPaymentSchema>;
+export type CompanyPayment = typeof companyPayments.$inferSelect;
