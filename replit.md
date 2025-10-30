@@ -11,6 +11,16 @@ Preferred communication style: Simple, everyday language.
 ## Recent Changes
 
 ### October 30, 2025
+- **Account Settings Fixed Fields**: Updated Max Monthly Contribution and Member Responsibility to be fixed values based on membership level
+  - Max Monthly Contribution now calculated automatically:
+    - Basic/Single: $140.00
+    - Couple: $280.00
+    - Family: $420.00
+    - 55+: $280.00
+  - Added Member Responsibility field showing $500.00 for all memberships (first amount of medical expenses)
+  - Both fields are read-only and cannot be edited
+  - Display shows descriptive text: "Fixed rate based on [Membership Level] membership"
+  - Centralized in `shared/membershipLimits.ts` module for consistency
 - **Stripe Payment Integration**: Implemented comprehensive Stripe payment features
   - Payment History: View all past transactions with status, date, amount, and payment method details
   - Invoices: Access and download billing invoices as PDFs

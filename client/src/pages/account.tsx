@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Pencil } from "lucide-react";
+import { getMembershipLimits } from "@shared/membershipLimits";
 
 export default function Account() {
   const { toast } = useToast();
@@ -116,6 +117,11 @@ export default function Account() {
     );
   }
 
+  // Get membership limits to calculate fixed values
+  const membershipLimits = getMembershipLimits(user.membershipLevel || 'Single');
+  const fixedMaxContribution = membershipLimits.maxMonthlyContribution.toFixed(2);
+  const fixedMemberResponsibility = membershipLimits.memberResponsibility.toFixed(2);
+
   return (
     <Navigation>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -153,10 +159,27 @@ export default function Account() {
                     <Label className="text-sm font-medium text-muted-foreground">
                       Max Monthly Contribution
                     </Label>
-                    <p className="mt-2 text-base text-foreground" data-testid="text-max-contribution">
-                      {formData.maxContribution ? `$${formData.maxContribution}` : 'Not provided'}
+                    <p className="mt-2 text-base text-foreground font-semibold" data-testid="text-max-contribution">
+                      ${fixedMaxContribution}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Fixed rate based on {user.membershipLevel || 'Single'} membership
                     </p>
                   </div>
+                  <div>
+                    <Label className="text-sm font-medium text-muted-foreground">
+                      Member Responsibility
+                    </Label>
+                    <p className="mt-2 text-base text-foreground font-semibold" data-testid="text-member-responsibility">
+                      ${fixedMemberResponsibility}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      First amount of medical expenses
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <Label className="text-sm font-medium text-muted-foreground">
                       Contribution Request
@@ -226,20 +249,34 @@ export default function Account() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <Label htmlFor="maxContribution" className="text-sm font-medium text-foreground">
+                    <Label className="text-sm font-medium text-muted-foreground">
                       Max Monthly Contribution
                     </Label>
-                    <Input
-                      id="maxContribution"
-                      type="number"
-                      step="0.01"
-                      value={formData.maxContribution}
-                      onChange={(e) => handleInputChange('maxContribution', e.target.value)}
-                      className="mt-2"
-                      placeholder="0.00"
-                      data-testid="input-max-contribution"
-                    />
+                    <div className="mt-2 p-3 bg-muted rounded-md">
+                      <p className="text-base text-foreground font-semibold" data-testid="text-max-contribution-edit">
+                        ${fixedMaxContribution}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Fixed rate based on {user.membershipLevel || 'Single'} membership
+                      </p>
+                    </div>
                   </div>
+                  <div>
+                    <Label className="text-sm font-medium text-muted-foreground">
+                      Member Responsibility
+                    </Label>
+                    <div className="mt-2 p-3 bg-muted rounded-md">
+                      <p className="text-base text-foreground font-semibold" data-testid="text-member-responsibility-edit">
+                        ${fixedMemberResponsibility}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        First amount of medical expenses
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <Label htmlFor="contributionRequest" className="text-sm font-medium text-foreground">
                       Contribution Request
