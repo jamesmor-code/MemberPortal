@@ -47,7 +47,6 @@ export default function FamilyPage() {
 
   const createMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      console.log('Creating family member:', data);
       const response = await fetch('/api/family-members', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -56,13 +55,10 @@ export default function FamilyPage() {
       
       if (!response.ok) {
         const error = await response.json();
-        console.error('API Error:', error);
         throw new Error(error.message || 'Failed to create family member');
       }
       
-      const result = await response.json();
-      console.log('Family member created:', result);
-      return result;
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/family-members'] });
@@ -74,7 +70,6 @@ export default function FamilyPage() {
       });
     },
     onError: (error: any) => {
-      console.error('Mutation error:', error);
       toast({
         title: "Error",
         description: error.message || "Failed to add family member",
@@ -148,8 +143,6 @@ export default function FamilyPage() {
   };
 
   const handleSubmit = (data: FormData) => {
-    console.log('Form submitted:', data);
-    console.log('Form errors:', form.formState.errors);
     if (editingMember) {
       updateMutation.mutate({ id: editingMember.id, data });
     } else {
