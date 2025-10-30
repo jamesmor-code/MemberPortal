@@ -38,7 +38,8 @@ export default function FamilyPage() {
 
   // Refetch user data when component mounts to ensure we have latest membership level
   useEffect(() => {
-    queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
+    // Force refetch of user data on mount
+    queryClient.refetchQueries({ queryKey: ['/api/auth/user'] });
   }, []);
 
   const membershipLimits = getMembershipLimits(user?.membershipLevel || 'single');
@@ -349,8 +350,12 @@ export default function FamilyPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent className="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600">
-                        {membershipLimits.allowedRelationships.includes('spouse') && (!hasSpouse || editingMember?.relationship === 'spouse') && (
-                          <SelectItem value="spouse">Spouse</SelectItem>
+                        {membershipLimits.allowedRelationships.includes('spouse') && (
+                          // For Couple membership (maxMembers === 1), hide spouse if one exists unless editing
+                          // For other memberships, always show spouse option
+                          (membershipLimits.maxMembers !== 1 || !hasSpouse || editingMember?.relationship === 'spouse') && (
+                            <SelectItem value="spouse">Spouse</SelectItem>
+                          )
                         )}
                         {membershipLimits.allowedRelationships.includes('child') && (
                           <SelectItem value="child">Child</SelectItem>
