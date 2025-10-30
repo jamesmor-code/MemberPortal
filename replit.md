@@ -10,6 +10,30 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+### October 30, 2025
+- **Stripe Payment Integration**: Implemented comprehensive Stripe payment features
+  - Payment History: View all past transactions with status, date, amount, and payment method details
+  - Invoices: Access and download billing invoices as PDFs
+  - Payment Methods: Manage saved credit/debit cards (view, add, remove)
+  - Stripe Customer Management: Automatic customer creation and linking with member accounts
+  - API endpoints: `/api/stripe/payment-history`, `/api/stripe/invoices`, `/api/stripe/payment-methods`, `/api/stripe/setup-intent`, `/api/stripe/payment-intent`
+  - New Payments page with tabbed interface for different payment sections
+- **Family Members Management**: Complete family member tracking system
+  - Add family members with relationship (spouse, child, dependent), name, DOB, gender, contact info
+  - Edit and delete family members
+  - Full CRUD API endpoints: GET/POST/PUT/DELETE `/api/family-members`
+  - Storage interface methods for family member operations
+  - New Family page with grid layout and dialog-based forms
+- **Company Payments API**: Backend infrastructure for tracking payments from company to members
+  - Database schema with payment amount, method (check/ACH/wire), dates, status
+  - API endpoints: GET/POST/PUT `/api/company-payments`
+  - Storage interface methods for company payment operations
+- **Navigation Updates**: Added Payments and Family links to sidebar/bottom navigation
+- **Database Schema Enhancements**:
+  - `stripeCustomerId` field in users table for Stripe integration
+  - `familyMembers` table with full contact information and relationships
+  - `companyPayments` table with payment tracking and approval workflow
+
 ### October 13, 2025
 - **Layout Fix**: Restructured Navigation component to use children prop pattern, ensuring dashboard content renders next to sidebar instead of below it
 - **Mobile Navigation**: Added responsive bottom navigation bar for mobile devices, sidebar remains on desktop

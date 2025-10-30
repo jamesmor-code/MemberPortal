@@ -7,7 +7,7 @@ import fs from "fs";
 import Stripe from "stripe";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertDocumentSchema, insertChatMessageSchema } from "@shared/schema";
+import { insertDocumentSchema, insertChatMessageSchema, insertFamilyMemberSchema, insertCompanyPaymentSchema } from "@shared/schema";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -212,6 +212,128 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching chat messages:", error);
       res.status(500).json({ message: "Failed to fetch chat messages" });
+    }
+  });
+
+  // Family member routes
+  app.get('/api/family-members', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const members = await storage.getUserFamilyMembers(userId);
+      res.json(members);
+    } catch (error) {
+      console.error("Error fetching family members:", error);
+      res.status(500).json({ message: "Failed to fetch family members" });
+    }
+  });
+
+  app.post('/api/family-members', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const validatedData = insertFamilyMemberSchema.parse({ ...req.body, userId });
+      const member = await storage.createFamilyMember(validatedData);
+      res.json(member);
+    } catch (error) {
+      console.error("Error creating family member:", error);
+      if (error instanceof Error && error.name === 'ZodError') {
+        return res.status(400).json({ message: "Invalid data provided" });
+      }
+      res.status(500).json({ message: "Failed to create family member" });
+    }
+  });
+
+  app.put('/api/family-members/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Verify the family member belongs to the authenticated user
+      const existingMember = await storage.getFamilyMember(req.params.id);
+      if (!existingMember || existingMember.userId !== userId) {
+        return res.status(404).json({ message: "Family member not found" });
+      }
+
+      // Validate update payload - explicitly omit userId to prevent ownership transfer
+      const updateSchema = insertFamilyMemberSchema.omit({ userId: true }).partial();
+      const updateData = updateSchema.parse(req.body);
+      
+      const member = await storage.updateFamilyMember(req.params.id, updateData);
+      res.json(member);
+    } catch (error) {
+      console.error("Error updating family member:", error);
+      if (error instanceof Error && error.name === 'ZodError') {
+        return res.status(400).json({ message: "Invalid data provided" });
+      }
+      res.status(500).json({ message: "Failed to update family member" });
+    }
+  });
+
+  app.delete('/api/family-members/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Verify the family member belongs to the authenticated user
+      const existingMember = await storage.getFamilyMember(req.params.id);
+      if (!existingMember || existingMember.userId !== userId) {
+        return res.status(404).json({ message: "Family member not found" });
+      }
+
+      await storage.deleteFamilyMember(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting family member:", error);
+      res.status(500).json({ message: "Failed to delete family member" });
+    }
+  });
+
+  // Company payment routes
+  app.get('/api/company-payments', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const payments = await storage.getUserCompanyPayments(userId);
+      res.json(payments);
+    } catch (error) {
+      console.error("Error fetching company payments:", error);
+      res.status(500).json({ message: "Failed to fetch company payments" });
+    }
+  });
+
+  app.post('/api/company-payments', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const validatedData = insertCompanyPaymentSchema.parse({ ...req.body, userId });
+      const payment = await storage.createCompanyPayment(validatedData);
+      res.json(payment);
+    } catch (error) {
+      console.error("Error creating company payment:", error);
+      if (error instanceof Error && error.name === 'ZodError') {
+        return res.status(400).json({ message: "Invalid data provided" });
+      }
+      res.status(500).json({ message: "Failed to create company payment" });
+    }
+  });
+
+  app.put('/api/company-payments/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Verify the company payment belongs to the authenticated user
+      const existingPayment = await storage.getCompanyPayment(req.params.id);
+      if (!existingPayment || existingPayment.userId !== userId) {
+        return res.status(404).json({ message: "Company payment not found" });
+      }
+
+      // Validate update payload - explicitly omit userId to prevent ownership transfer
+      const updateSchema = insertCompanyPaymentSchema.omit({ userId: true }).partial();
+      const updateData = updateSchema.parse(req.body);
+      
+      const payment = await storage.updateCompanyPayment(req.params.id, updateData);
+      res.json(payment);
+    } catch (error) {
+      console.error("Error updating company payment:", error);
+      if (error instanceof Error && error.name === 'ZodError') {
+        return res.status(400).json({ message: "Invalid data provided" });
+      }
+      res.status(500).json({ message: "Failed to update company payment" });
     }
   });
 

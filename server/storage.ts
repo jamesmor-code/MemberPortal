@@ -4,6 +4,8 @@ import {
   referrals,
   chatMessages,
   digitalCards,
+  familyMembers,
+  companyPayments,
   type User,
   type UpsertUser,
   type Document,
@@ -14,6 +16,10 @@ import {
   type InsertChatMessage,
   type DigitalCard,
   type InsertDigitalCard,
+  type FamilyMember,
+  type InsertFamilyMember,
+  type CompanyPayment,
+  type InsertCompanyPayment,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and } from "drizzle-orm";
@@ -44,6 +50,19 @@ export interface IStorage {
   createDigitalCard(card: InsertDigitalCard): Promise<DigitalCard>;
   getUserDigitalCards(userId: string): Promise<DigitalCard[]>;
   getDigitalCard(id: string): Promise<DigitalCard | undefined>;
+  
+  // Family member operations
+  createFamilyMember(member: InsertFamilyMember): Promise<FamilyMember>;
+  getUserFamilyMembers(userId: string): Promise<FamilyMember[]>;
+  getFamilyMember(id: string): Promise<FamilyMember | undefined>;
+  updateFamilyMember(id: string, data: Partial<FamilyMember>): Promise<FamilyMember>;
+  deleteFamilyMember(id: string): Promise<void>;
+  
+  // Company payment operations
+  createCompanyPayment(payment: InsertCompanyPayment): Promise<CompanyPayment>;
+  getUserCompanyPayments(userId: string): Promise<CompanyPayment[]>;
+  getCompanyPayment(id: string): Promise<CompanyPayment | undefined>;
+  updateCompanyPayment(id: string, data: Partial<CompanyPayment>): Promise<CompanyPayment>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -168,6 +187,72 @@ export class DatabaseStorage implements IStorage {
   async getDigitalCard(id: string): Promise<DigitalCard | undefined> {
     const [card] = await db.select().from(digitalCards).where(eq(digitalCards.id, id));
     return card;
+  }
+
+  // Family member operations
+  async createFamilyMember(member: InsertFamilyMember): Promise<FamilyMember> {
+    const [familyMember] = await db
+      .insert(familyMembers)
+      .values({ ...member, id: randomUUID() })
+      .returning();
+    return familyMember;
+  }
+
+  async getUserFamilyMembers(userId: string): Promise<FamilyMember[]> {
+    return await db
+      .select()
+      .from(familyMembers)
+      .where(eq(familyMembers.userId, userId))
+      .orderBy(desc(familyMembers.createdAt));
+  }
+
+  async getFamilyMember(id: string): Promise<FamilyMember | undefined> {
+    const [member] = await db.select().from(familyMembers).where(eq(familyMembers.id, id));
+    return member;
+  }
+
+  async updateFamilyMember(id: string, data: Partial<FamilyMember>): Promise<FamilyMember> {
+    const [member] = await db
+      .update(familyMembers)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(familyMembers.id, id))
+      .returning();
+    return member;
+  }
+
+  async deleteFamilyMember(id: string): Promise<void> {
+    await db.delete(familyMembers).where(eq(familyMembers.id, id));
+  }
+
+  // Company payment operations
+  async createCompanyPayment(payment: InsertCompanyPayment): Promise<CompanyPayment> {
+    const [companyPayment] = await db
+      .insert(companyPayments)
+      .values({ ...payment, id: randomUUID() })
+      .returning();
+    return companyPayment;
+  }
+
+  async getUserCompanyPayments(userId: string): Promise<CompanyPayment[]> {
+    return await db
+      .select()
+      .from(companyPayments)
+      .where(eq(companyPayments.userId, userId))
+      .orderBy(desc(companyPayments.paymentDate));
+  }
+
+  async getCompanyPayment(id: string): Promise<CompanyPayment | undefined> {
+    const [payment] = await db.select().from(companyPayments).where(eq(companyPayments.id, id));
+    return payment;
+  }
+
+  async updateCompanyPayment(id: string, data: Partial<CompanyPayment>): Promise<CompanyPayment> {
+    const [payment] = await db
+      .update(companyPayments)
+      .set(data)
+      .where(eq(companyPayments.id, id))
+      .returning();
+    return payment;
   }
 
   private generateReferralCode(): string {
